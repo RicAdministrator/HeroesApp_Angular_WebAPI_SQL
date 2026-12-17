@@ -4,6 +4,8 @@ SELECT * FROM dbo.Heroes
 
 SELECT * FROM dbo.Roles
 
+SELECT * FROM dbo.HeroRole
+
 SELECT
     h.Name,
     r.HeroRole
@@ -13,3 +15,8 @@ FROM
     dbo.Roles r ON hr.RolesId = r.Id
 ORDER BY
     HeroesId, RolesId
+
+--USE master;
+--GO
+--DROP DATABASE IF EXISTS [HeroDb];
+--GO
