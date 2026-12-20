@@ -26,6 +26,16 @@ How to Drop Create a DB:
 5. Package Manager Console > Run "Update-Database". This will create the db.
 6. Check tables using ML_Heroes_4\SqlQueries\queries.sql
 
+## Image Files
+
+How to Reset Hero Image Files:
+1. Delete all images in WebApi\wwwroot\uploads\heroes folder
+2. Copy all images from WebApi\wwwroot\uploads\DropCreateHeroes to WebApi\wwwroot\uploads\heroes
+
+How to Reset Role Image Files:
+1. Delete all images in WebApi\wwwroot\uploads\roles folder
+2. Copy all images from WebApi\wwwroot\uploads\DropCreateRoles to WebApi\wwwroot\uploads\roles
+
 ## API
 How to Run Scalar to Test Endpoints:
 1. Open WebApi project in Visual Studio

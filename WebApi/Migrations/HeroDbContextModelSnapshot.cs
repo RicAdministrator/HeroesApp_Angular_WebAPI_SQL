@@ -100,42 +100,42 @@ namespace WebApi.Migrations
                         {
                             Id = 1,
                             Description = "A mysterious creature that can split into many smaller ones.",
-                            ImageUrl = "https://localhost:7179/uploads/heroes/100_8b401d50920f2359060a9c7a3c833df1.png",
+                            ImageUrl = "https://localhost:7175/uploads/heroes/100_8b401d50920f2359060a9c7a3c833df1.png",
                             Name = "Gloo"
                         },
                         new
                         {
                             Id = 2,
                             Description = "A legendary Sacred Beast that can take the form of a ranbunctious young man.",
-                            ImageUrl = "https://localhost:7179/uploads/heroes/100_454c13b2de7b7d1a20fbf553c620510d.png",
+                            ImageUrl = "https://localhost:7175/uploads/heroes/100_454c13b2de7b7d1a20fbf553c620510d.png",
                             Name = "Lukas"
                         },
                         new
                         {
                             Id = 3,
                             Description = "A scholar that wanders the universe with split souls to save his daughter.",
-                            ImageUrl = "https://localhost:7179/uploads/heroes/100_0495066df0d828c149e7fe89aa63078b.png",
+                            ImageUrl = "https://localhost:7175/uploads/heroes/100_0495066df0d828c149e7fe89aa63078b.png",
                             Name = "Nolan"
                         },
                         new
                         {
                             Id = 4,
                             Description = "A mysterious young woman who guides the ember butterflies using her Lantern ...",
-                            ImageUrl = "https://localhost:7179/uploads/heroes/100_13cfeec4bec7a27a09677e519f1ef9d2.png",
+                            ImageUrl = "https://localhost:7175/uploads/heroes/100_13cfeec4bec7a27a09677e519f1ef9d2.png",
                             Name = "Zhuxin"
                         },
                         new
                         {
                             Id = 5,
                             Description = "Leader of the Scarlet Sect, in the Scarlet Shadow of the Cadia Riverlands.",
-                            ImageUrl = "https://localhost:7179/uploads/heroes/100_85d213390613bbc09220cf1d9f64c5c0.png",
+                            ImageUrl = "https://localhost:7175/uploads/heroes/100_85d213390613bbc09220cf1d9f64c5c0.png",
                             Name = "Hanabi"
                         },
                         new
                         {
                             Id = 6,
                             Description = "Adopted daughter of House Vance, a clandestine sniper.",
-                            ImageUrl = "https://localhost:7179/uploads/heroes/100_f4f42410c90f84e4d46b129d5e8887e8.png",
+                            ImageUrl = "https://localhost:7175/uploads/heroes/100_f4f42410c90f84e4d46b129d5e8887e8.png",
                             Name = "Lesley"
                         });
                 });
@@ -171,7 +171,7 @@ namespace WebApi.Migrations
                             Id = 1,
                             HeroRole = "Tank",
                             KeyAttributes = "High health, defense, and crowd control.",
-                            LogoUrl = "https://localhost:7179/uploads/roles/100_0495066df0d828c149e7fe89aa63078b.webp",
+                            LogoUrl = "https://localhost:7175/uploads/roles/100_0495066df0d828c149e7fe89aa63078b.webp",
                             PrimaryFunction = "Protect teammates, soak damage, and initiate team fights."
                         },
                         new
@@ -179,7 +179,7 @@ namespace WebApi.Migrations
                             Id = 2,
                             HeroRole = "Fighter",
                             KeyAttributes = "Balanced stats, good damage output, and decent survivability.",
-                            LogoUrl = "https://localhost:7179/uploads/roles/100_13cfeec4bec7a27a09677e519f1ef9d2.webp",
+                            LogoUrl = "https://localhost:7175/uploads/roles/100_13cfeec4bec7a27a09677e519f1ef9d2.webp",
                             PrimaryFunction = "Balance damage and durability, capable of engaging in fights and soaking damage."
                         },
                         new
@@ -187,7 +187,7 @@ namespace WebApi.Migrations
                             Id = 3,
                             HeroRole = "Assassin",
                             KeyAttributes = "High burst damage, mobility, and stealth.",
-                            LogoUrl = "https://localhost:7179/uploads/roles/100_8b401d50920f2359060a9c7a3c833df1.webp",
+                            LogoUrl = "https://localhost:7175/uploads/roles/100_8b401d50920f2359060a9c7a3c833df1.webp",
                             PrimaryFunction = "Quickly eliminate enemy heroes in team fights."
                         },
                         new
@@ -195,7 +195,7 @@ namespace WebApi.Migrations
                             Id = 4,
                             HeroRole = "Mage",
                             KeyAttributes = "High magic power, magical damage, and often crowd control.",
-                            LogoUrl = "https://localhost:7179/uploads/roles/100_85d213390613bbc09220cf1d9f64c5c0.webp",
+                            LogoUrl = "https://localhost:7175/uploads/roles/100_85d213390613bbc09220cf1d9f64c5c0.webp",
                             PrimaryFunction = "Deal high magic damage, often with range and crowd control."
                         },
                         new
@@ -203,7 +203,7 @@ namespace WebApi.Migrations
                             Id = 5,
                             HeroRole = "Marksman",
                             KeyAttributes = "High attack speed, physical damage, and ranged attack.",
-                            LogoUrl = "https://localhost:7179/uploads/roles/100_454c13b2de7b7d1a20fbf553c620510d.webp",
+                            LogoUrl = "https://localhost:7175/uploads/roles/100_454c13b2de7b7d1a20fbf553c620510d.webp",
                             PrimaryFunction = "Deal high physical damage, primarily from a distance."
                         });
                 });

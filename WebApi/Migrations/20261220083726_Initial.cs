@@ -72,12 +72,12 @@ namespace WebApi.Migrations
                 columns: new[] { "Id", "Description", "ImageUrl", "Name" },
                 values: new object[,]
                 {
-                    { 1, "A mysterious creature that can split into many smaller ones.", "https://localhost:7179/uploads/heroes/100_8b401d50920f2359060a9c7a3c833df1.png", "Gloo" },
-                    { 2, "A legendary Sacred Beast that can take the form of a ranbunctious young man.", "https://localhost:7179/uploads/heroes/100_454c13b2de7b7d1a20fbf553c620510d.png", "Lukas" },
-                    { 3, "A scholar that wanders the universe with split souls to save his daughter.", "https://localhost:7179/uploads/heroes/100_0495066df0d828c149e7fe89aa63078b.png", "Nolan" },
-                    { 4, "A mysterious young woman who guides the ember butterflies using her Lantern ...", "https://localhost:7179/uploads/heroes/100_13cfeec4bec7a27a09677e519f1ef9d2.png", "Zhuxin" },
-                    { 5, "Leader of the Scarlet Sect, in the Scarlet Shadow of the Cadia Riverlands.", "https://localhost:7179/uploads/heroes/100_85d213390613bbc09220cf1d9f64c5c0.png", "Hanabi" },
-                    { 6, "Adopted daughter of House Vance, a clandestine sniper.", "https://localhost:7179/uploads/heroes/100_f4f42410c90f84e4d46b129d5e8887e8.png", "Lesley" }
+                    { 1, "A mysterious creature that can split into many smaller ones.", "https://localhost:7175/uploads/heroes/100_8b401d50920f2359060a9c7a3c833df1.png", "Gloo" },
+                    { 2, "A legendary Sacred Beast that can take the form of a ranbunctious young man.", "https://localhost:7175/uploads/heroes/100_454c13b2de7b7d1a20fbf553c620510d.png", "Lukas" },
+                    { 3, "A scholar that wanders the universe with split souls to save his daughter.", "https://localhost:7175/uploads/heroes/100_0495066df0d828c149e7fe89aa63078b.png", "Nolan" },
+                    { 4, "A mysterious young woman who guides the ember butterflies using her Lantern ...", "https://localhost:7175/uploads/heroes/100_13cfeec4bec7a27a09677e519f1ef9d2.png", "Zhuxin" },
+                    { 5, "Leader of the Scarlet Sect, in the Scarlet Shadow of the Cadia Riverlands.", "https://localhost:7175/uploads/heroes/100_85d213390613bbc09220cf1d9f64c5c0.png", "Hanabi" },
+                    { 6, "Adopted daughter of House Vance, a clandestine sniper.", "https://localhost:7175/uploads/heroes/100_f4f42410c90f84e4d46b129d5e8887e8.png", "Lesley" }
                 });
 
             migrationBuilder.InsertData(
@@ -85,11 +85,11 @@ namespace WebApi.Migrations
                 columns: new[] { "Id", "HeroRole", "KeyAttributes", "LogoUrl", "PrimaryFunction" },
                 values: new object[,]
                 {
-                    { 1, "Tank", "High health, defense, and crowd control.", "https://localhost:7179/uploads/roles/100_0495066df0d828c149e7fe89aa63078b.webp", "Protect teammates, soak damage, and initiate team fights." },
-                    { 2, "Fighter", "Balanced stats, good damage output, and decent survivability.", "https://localhost:7179/uploads/roles/100_13cfeec4bec7a27a09677e519f1ef9d2.webp", "Balance damage and durability, capable of engaging in fights and soaking damage." },
-                    { 3, "Assassin", "High burst damage, mobility, and stealth.", "https://localhost:7179/uploads/roles/100_8b401d50920f2359060a9c7a3c833df1.webp", "Quickly eliminate enemy heroes in team fights." },
-                    { 4, "Mage", "High magic power, magical damage, and often crowd control.", "https://localhost:7179/uploads/roles/100_85d213390613bbc09220cf1d9f64c5c0.webp", "Deal high magic damage, often with range and crowd control." },
-                    { 5, "Marksman", "High attack speed, physical damage, and ranged attack.", "https://localhost:7179/uploads/roles/100_454c13b2de7b7d1a20fbf553c620510d.webp", "Deal high physical damage, primarily from a distance." }
+                    { 1, "Tank", "High health, defense, and crowd control.", "https://localhost:7175/uploads/roles/100_0495066df0d828c149e7fe89aa63078b.webp", "Protect teammates, soak damage, and initiate team fights." },
+                    { 2, "Fighter", "Balanced stats, good damage output, and decent survivability.", "https://localhost:7175/uploads/roles/100_13cfeec4bec7a27a09677e519f1ef9d2.webp", "Balance damage and durability, capable of engaging in fights and soaking damage." },
+                    { 3, "Assassin", "High burst damage, mobility, and stealth.", "https://localhost:7175/uploads/roles/100_8b401d50920f2359060a9c7a3c833df1.webp", "Quickly eliminate enemy heroes in team fights." },
+                    { 4, "Mage", "High magic power, magical damage, and often crowd control.", "https://localhost:7175/uploads/roles/100_85d213390613bbc09220cf1d9f64c5c0.webp", "Deal high magic damage, often with range and crowd control." },
+                    { 5, "Marksman", "High attack speed, physical damage, and ranged attack.", "https://localhost:7175/uploads/roles/100_454c13b2de7b7d1a20fbf553c620510d.webp", "Deal high physical damage, primarily from a distance." }
                 });
 
             migrationBuilder.InsertData(
