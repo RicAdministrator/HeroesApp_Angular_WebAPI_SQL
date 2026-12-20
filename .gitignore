@@ -29,3 +29,9 @@ packages/
 
 # Publish output
 publish/
+
+# Uploaded hero images
+/WebApi/wwwroot/uploads/heroes/
+
+# Uploaded role images
+/WebApi/wwwroot/uploads/roles/
