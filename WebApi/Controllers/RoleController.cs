@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WebApi.Data;
+using WebApi.DTOs;
 using WebApi.Models;
 using WebApi.Services;
 
@@ -42,6 +43,32 @@ namespace WebApi.Controllers
             await _context.SaveChangesAsync();
 
             return NoContent();
+        }
+
+        [Consumes("multipart/form-data")]
+        [HttpPost]
+        public async Task<ActionResult<Role>> AddRole([FromForm] RoleCreateDto dto)
+        {
+            if (dto is null)
+                return BadRequest();
+
+            var imageValidation = _imageFileService.ValidateImage(dto.ImageFile);
+            if (imageValidation is not null)
+                return BadRequest(imageValidation);
+
+            var role = new Role
+            {
+                HeroRole = dto.HeroRole,
+                PrimaryFunction = dto.PrimaryFunction,
+                KeyAttributes = dto.KeyAttributes
+            };
+
+            role.LogoUrl = await _imageFileService.SaveImageAsync(dto.ImageFile, Request, "roles");
+
+            _context.Roles.Add(role);
+            await _context.SaveChangesAsync();
+
+            return CreatedAtAction(nameof(GetRoleById), new { id = role.Id }, role);
         }
     }
 }
