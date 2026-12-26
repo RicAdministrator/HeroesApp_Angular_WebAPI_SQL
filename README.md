@@ -6,6 +6,9 @@ Tech Stack:
 1. Api - .Net9, WebAPI, Entity Framework, SQL, Scalar
 2. FrontEnd - Angular, Node.js, Javascript, W3.css, CSS
 
+Notes:
+1. [Notes](https://docs.google.com/document/u/0/d/e/2PACX-1vRHESbsLi9uHmihqgUZ3QINkcQyiuggfENkQkbDdHaKBZOnzDoIO22oEfB8N8_9_2F_esRfP5XYJ5vz/pub?pli=1)
+
 ## Database
 Create Single Migration File Then DropCreate DB:
 1. Package Manager Console > Run "cls"
