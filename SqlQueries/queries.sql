@@ -4,7 +4,7 @@ SELECT * FROM dbo.Heroes
 
 SELECT * FROM dbo.Roles
 
-SELECT * FROM dbo.HeroRole
+SELECT * FROM dbo.HeroRole ORDER BY HeroesId
 
 SELECT
     h.Name,
