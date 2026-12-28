@@ -70,5 +70,33 @@ namespace WebApi.Controllers
 
             return CreatedAtAction(nameof(GetRoleById), new { id = role.Id }, role);
         }
+
+        [Consumes("multipart/form-data")]
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdateRole(int id, [FromForm] RoleCreateDto dto)
+        {
+            var role = await _context.Roles.FindAsync(id);
+            if (role is null)
+                return NotFound();
+
+            var imageValidation = _imageFileService.ValidateImage(dto.ImageFile);
+            if (imageValidation is not null)
+                return BadRequest(imageValidation);
+
+            role.HeroRole = dto.HeroRole;
+            role.PrimaryFunction = dto.PrimaryFunction;
+            role.KeyAttributes = dto.KeyAttributes;
+
+            var previousImageUrl = role.LogoUrl;
+            if (dto.ImageFile is not null)
+            {
+                role.LogoUrl = await _imageFileService.SaveImageAsync(dto.ImageFile, Request, "roles");
+                _imageFileService.DeleteImage(previousImageUrl, "roles");
+            }
+
+            await _context.SaveChangesAsync();
+
+            return NoContent();
+        }
     }
 }
