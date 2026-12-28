@@ -1,5 +1,30 @@
 <!DOCTYPE html>
 <html>
-<body>
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-route.js"></script>
+
+<body ng-app="myApp" ng-controller="navCtrl">
+    <div ng-include="'Navigation.htm'"></div>
+    <div ng-view style="margin: 20px; font-family: arial, sans-serif;"></div>
+    <script>
+        var app = angular.module("myApp", ["ngRoute"]);
+
+        app.config(function ($routeProvider) {
+            $routeProvider
+                .when("/", {
+                    templateUrl: "Heroes.htm",
+                    controller: "heroCtrl"
+                })
+                .when("/roles", {
+                    templateUrl: "Roles.htm",
+                    controller: "roleCtrl"
+                });
+        });
+    </script>
+    <script src="navCtrl.js"></script>
+    <script src="heroCtrl.js"></script>
+    <script src="roleCtrl.js"></script>
 </body>
+
 </html>

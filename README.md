@@ -47,3 +47,9 @@ How to Run Scalar to Test Endpoints:
 
 How to Create a New Controller:
 1. Controllers > Add > Controller > Installed > Common > API > API Controller - Empty
+
+## Front End
+How to Run the Angular Web App
+1. Open HeroesApp_Angular_WebAPI_SQL folder in VS Code
+2. E:\Git\HeroesApp_Angular_WebAPI_SQL\FrontEndAngular> python -m http.server
+3. Open http://localhost:8000/MobileLegends.htm in your browser
