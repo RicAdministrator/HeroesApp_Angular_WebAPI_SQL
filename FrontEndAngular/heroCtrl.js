@@ -1,4 +1,12 @@
 app.controller("heroCtrl", function ($scope, $http) {
+    $scope.addClicked = function () {
+        $scope.activeSection = 'upsert';
+    }
+
+    $scope.resetUpsertForm = function () {
+        $scope.heroId = null;
+    }
+
     $scope.getHeroesData = function () {
         $http.get("https://localhost:7175/api/Hero")
             .then(function (response) {
@@ -9,10 +17,31 @@ app.controller("heroCtrl", function ($scope, $http) {
             });
     }
 
+    $scope.getRolesData = function () {
+        $http.get("https://localhost:7175/api/Role")
+            .then(function (response) {
+                $scope.rolesData = response.data;
+            }, function (error) {
+                console.error("Failed to fetch roles:", error);
+                $scope.rolesData = [];
+            });
+    }
+
     $scope.getRoleNames = function (hero) {
         if (!hero.roles || !hero.roles.length) return '';
         return hero.roles.map(function (r) { return r.heroRole; }).join(' / ');
     };
+
+    $scope.updateClicked = function (id, name, description, roles) {
+        $scope.heroId = id;
+
+        $scope.activeSection = 'upsert';
+    }
+
+    $scope.cancelClicked = function () {
+        $scope.resetUpsertForm();
+        $scope.activeSection = 'search';
+    }
 
     $scope.highlightNavigation = function () {
         const navHeroes = document.getElementById("navHeroes");
@@ -30,6 +59,12 @@ app.controller("heroCtrl", function ($scope, $http) {
 
     $scope.heroesData = [];
     $scope.getHeroesData();
+    $scope.rolesData = [];
+    $scope.getRolesData();
 
     $scope.highlightNavigation();
+
+    $scope.activeSection = "search";
+
+    $scope.heroId = null;
 });

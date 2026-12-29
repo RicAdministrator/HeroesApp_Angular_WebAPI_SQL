@@ -20,3 +20,13 @@ td {
 tr:nth-child(even) {
     background-color: #3D4449;
 }
+
+.link-style {
+    font-weight: bold;
+    color: #2196f3;
+}
+
+.link-style:hover {
+    color: red;
+    cursor: pointer;
+}

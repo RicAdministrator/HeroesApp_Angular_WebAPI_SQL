@@ -1,29 +1,70 @@
-<table style="margin-top: 5px;table-layout: fixed;">
-    <thead>
-        <tr style="background-color: #2196f3;">
-            <th>Image</th>
-            <th>Name</th>
-            <th>Roles</th>
-            <th>Description</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr ng-repeat="h in heroesData">
-            <td>
-                <img ng-src="{{ h.imageUrl || 'favicon.ico' }}" alt="Avatar" style="height:150px;"
-                    onerror="this.onerror=null;this.src='favicon.ico';" />
-            </td>
-            <td>{{ h.name }}</td>
-            <td>
-                {{ getRoleNames(h) }}
-            </td>
-            <td>{{ h.description }}</td>
-            <td>
-                <button class="w3-btn w3-blue">Update</button>
-                &nbsp;
-                <button class="w3-btn w3-blue">Delete</button>
-            </td>
-        </tr>
-    </tbody>
-</table>
+<div id="dvSearch" ng-show="activeSection == 'search'">
+    <a class="link-style" ng-click="addClicked()">Add Hero</a>
+    <table style="margin-top: 5px;table-layout: fixed;">
+        <thead>
+            <tr style="background-color: #2196f3;">
+                <th>Image</th>
+                <th>Name</th>
+                <th>Roles</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr ng-repeat="h in heroesData">
+                <td>
+                    <img ng-src="{{ h.imageUrl || 'favicon.ico' }}" alt="Avatar" style="height:150px;"
+                        onerror="this.onerror=null;this.src='favicon.ico';" />
+                </td>
+                <td>{{ h.name }}</td>
+                <td>
+                    {{ getRoleNames(h) }}
+                </td>
+                <td>{{ h.description }}</td>
+                <td>
+                    <button class="w3-btn w3-blue"
+                        ng-click="updateClicked(h.id, h.name, h.description, h.roles)">Update</button>
+                    &nbsp;
+                    <button class="w3-btn w3-blue">Delete</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div id="dvUpsert" ng-show="activeSection == 'upsert'">
+    <div class="w3-card-4">
+        <div class="w3-container w3-black" style="margin-bottom: 5px;">
+            <h2>{{heroId ? 'Update Hero' : 'Add Hero'}}</h2>
+        </div>
+        <form class="w3-container">
+            <div style="margin-bottom: 20px;">
+                <label for="txtName">Name</label>
+                <input id="txtName" class="w3-input w3-border" type="text" maxlength="50">
+            </div>
+            <div style="margin-bottom: 20px;">
+                <label for="txtImageFile">Image</label>
+                <input id="txtImageFile" class="w3-input w3-border" type="file"
+                    accept="image/jpeg,image/png,image/gif,image/webp">
+                <small ng-if="heroId">Leave empty to keep the current image.</small>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <div ref="divRoles">
+                    Roles
+                    <br />
+                    <div ng-repeat="r in rolesData" style="float:left;">
+                        <input type="checkbox" id="chkRole{{r.id}}" class="w3-check" style="margin-right:5px;" />
+                        <label for="chkRole{{r.id}}" style="margin-right:35px;">{{ r.heroRole }}</label>
+                    </div>
+                </div>
+            </div>
+            <div style="margin-bottom: 20px; clear:left; padding-top: 20px;">
+                <label for="txtDescription">Description</label>
+                <input id="txtDescription" class="w3-input w3-border" type="text" maxlength="150">
+            </div>
+            <div style="margin-bottom: 10px">
+                <button class="w3-btn w3-black">Save</button>
+                <button class="w3-btn w3-black" style="margin-left:5px;" ng-click="cancelClicked()">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
