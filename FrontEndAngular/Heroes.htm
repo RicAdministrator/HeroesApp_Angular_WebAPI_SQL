@@ -1,1 +1,29 @@
-Heroes
+<table style="margin-top: 5px;table-layout: fixed;">
+    <thead>
+        <tr style="background-color: #2196f3;">
+            <th>Image</th>
+            <th>Name</th>
+            <th>Roles</th>
+            <th>Description</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr ng-repeat="h in heroesData">
+            <td>
+                <img ng-src="{{ h.imageUrl || 'favicon.ico' }}" alt="Avatar" style="height:150px;"
+                    onerror="this.onerror=null;this.src='favicon.ico';" />
+            </td>
+            <td>{{ h.name }}</td>
+            <td>
+                {{ getRoleNames(h) }}
+            </td>
+            <td>{{ h.description }}</td>
+            <td>
+                <button class="w3-btn w3-blue">Update</button>
+                &nbsp;
+                <button class="w3-btn w3-blue">Delete</button>
+            </td>
+        </tr>
+    </tbody>
+</table>
