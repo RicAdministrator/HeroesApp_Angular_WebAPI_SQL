@@ -5,6 +5,16 @@ app.controller("heroCtrl", function ($scope, $http) {
 
     $scope.resetUpsertForm = function () {
         $scope.heroId = null;
+
+        $scope.nameModel = "";
+        $scope.imageFileModel = null;
+        $scope.descriptionModel = "";
+        $scope.roleIdsModel = {};
+
+        var imageFileInput = document.getElementById("txtImageFile");
+        if (imageFileInput) imageFileInput.value = "";
+
+        $scope.saveErrors = [];
     }
 
     $scope.getHeroesData = function () {
@@ -32,6 +42,12 @@ app.controller("heroCtrl", function ($scope, $http) {
         return hero.roles.map(function (r) { return r.heroRole; }).join(' / ');
     };
 
+    $scope.imageFileSelected = function (file) {
+        $scope.$apply(function () {
+            $scope.imageFileModel = file || null;
+        });
+    };
+
     $scope.updateClicked = function (id, name, description, roles) {
         $scope.heroId = id;
 
@@ -41,6 +57,70 @@ app.controller("heroCtrl", function ($scope, $http) {
     $scope.cancelClicked = function () {
         $scope.resetUpsertForm();
         $scope.activeSection = 'search';
+    }
+
+    $scope.saveClicked = function () {
+        $scope.saveErrors = [];
+
+        if ($scope.nameModel === "") {
+            $scope.saveErrors.push("Name is required.");
+        }
+        else {
+            const duplicateHero = $scope.heroesData.filter(hero => hero.name.toLowerCase() === $scope.nameModel.trim().toLowerCase() && hero.id !== $scope.heroId);
+
+            if (duplicateHero.length > 0) {
+                $scope.saveErrors.push("Hero with this name already exists.");
+            }
+        }
+        
+        const selectedRoleIds = [];
+        angular.forEach($scope.roleIdsModel, function (value, key) {
+            if (value) selectedRoleIds.push(parseInt(key));
+        });
+
+        if (selectedRoleIds.length === 0) {
+            $scope.saveErrors.push("At least one role must be selected.");
+        }
+        
+        if ($scope.saveErrors.length > 0) {
+            return; // If there are errors, do not proceed with saving
+        }
+
+        const heroData = new FormData();
+        heroData.append("name", $scope.nameModel.trim());
+        heroData.append("description", $scope.descriptionModel || "");
+        selectedRoleIds.forEach(function (roleId) {
+            heroData.append("roleIds", roleId);
+        });
+        if ($scope.imageFileModel) {
+            heroData.append("imageFile", $scope.imageFileModel);
+        }
+
+        const requestConfig = {
+            transformRequest: angular.identity,
+            headers: { "Content-Type": undefined }
+        };
+
+        if ($scope.heroId) {
+
+        } else {
+            // Add new hero
+            $http.post("https://localhost:7175/api/Hero", heroData, requestConfig)
+                .then(function (response) {
+                    $scope.successMsg = "Hero added successfully!";
+                    $scope.resetUpsertForm();
+                    $scope.activeSection = 'search';
+                    // Refresh heroes data
+                    return $http.get("https://localhost:7175/api/Hero");
+                })
+                .then(function (response) {
+                    $scope.heroesData = response.data;
+                })
+                .catch(function (error) {
+                    console.error("Failed to add hero:", error);
+                    alert("Error adding hero.");
+                });
+        }
     }
 
     $scope.highlightNavigation = function () {
@@ -66,5 +146,13 @@ app.controller("heroCtrl", function ($scope, $http) {
 
     $scope.activeSection = "search";
 
+    $scope.nameModel = "";
+    $scope.roleIdsModel = {};
+    $scope.descriptionModel = "";
+    $scope.imageFileModel = null;
+
     $scope.heroId = null;
+
+    $scope.saveErrors = [];
+    $scope.successMsg = "";
 });

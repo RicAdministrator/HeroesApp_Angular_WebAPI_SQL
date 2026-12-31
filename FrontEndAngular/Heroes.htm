@@ -1,5 +1,9 @@
 <div id="dvSearch" ng-show="activeSection == 'search'">
     <a class="link-style" ng-click="addClicked()">Add Hero</a>
+    <div class="w3-panel w3-pale-green w3-border" ng-show="successMsg">
+        <h3>Success!</h3>
+        <p>{{ successMsg }}</p>
+    </div>
     <table style="margin-top: 5px;table-layout: fixed;">
         <thead>
             <tr style="background-color: #2196f3;">
@@ -32,6 +36,13 @@
     </table>
 </div>
 <div id="dvUpsert" ng-show="activeSection == 'upsert'">
+    <div class="w3-panel w3-pale-red w3-border" ng-show="saveErrors.length > 0">
+        <h3>Please correct the following errors:</h3>
+        <div ng-repeat="se in saveErrors">
+            {{se}}
+        </div>
+        <p />
+    </div>
     <div class="w3-card-4">
         <div class="w3-container w3-black" style="margin-bottom: 5px;">
             <h2>{{heroId ? 'Update Hero' : 'Add Hero'}}</h2>
@@ -39,12 +50,13 @@
         <form class="w3-container">
             <div style="margin-bottom: 20px;">
                 <label for="txtName">Name</label>
-                <input id="txtName" class="w3-input w3-border" type="text" maxlength="50">
+                <input id="txtName" class="w3-input w3-border" type="text" maxlength="50" ng-model="nameModel">
             </div>
             <div style="margin-bottom: 20px;">
                 <label for="txtImageFile">Image</label>
                 <input id="txtImageFile" class="w3-input w3-border" type="file"
-                    accept="image/jpeg,image/png,image/gif,image/webp">
+                    accept="image/jpeg,image/png,image/gif,image/webp"
+                    onchange="angular.element(this).scope().imageFileSelected(this.files[0])">
                 <small ng-if="heroId">Leave empty to keep the current image.</small>
             </div>
             <div style="margin-bottom: 20px;">
@@ -52,17 +64,19 @@
                     Roles
                     <br />
                     <div ng-repeat="r in rolesData" style="float:left;">
-                        <input type="checkbox" id="chkRole{{r.id}}" class="w3-check" style="margin-right:5px;" />
+                        <input type="checkbox" id="chkRole{{r.id}}" class="w3-check" style="margin-right:5px;"
+                            ng-model="roleIdsModel[r.id]" />
                         <label for="chkRole{{r.id}}" style="margin-right:35px;">{{ r.heroRole }}</label>
                     </div>
                 </div>
             </div>
             <div style="margin-bottom: 20px; clear:left; padding-top: 20px;">
                 <label for="txtDescription">Description</label>
-                <input id="txtDescription" class="w3-input w3-border" type="text" maxlength="150">
+                <input id="txtDescription" class="w3-input w3-border" type="text" maxlength="150"
+                    ng-model="descriptionModel">
             </div>
             <div style="margin-bottom: 10px">
-                <button class="w3-btn w3-black">Save</button>
+                <button class="w3-btn w3-black" ng-click="saveClicked()">Save</button>
                 <button class="w3-btn w3-black" style="margin-left:5px;" ng-click="cancelClicked()">Cancel</button>
             </div>
         </form>
