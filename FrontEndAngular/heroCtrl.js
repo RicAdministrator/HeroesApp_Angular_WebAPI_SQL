@@ -49,6 +49,16 @@ app.controller("heroCtrl", function ($scope, $http) {
         });
     };
 
+    $scope.heroMatchesSearch = function (hero) {
+        const nameSearch = ($scope.nameSearchModel || '').trim().toLowerCase();
+        const roleSearch = ($scope.roleSearchModel || '').trim().toLowerCase();
+        const descriptionSearch = ($scope.descriptionSearchModel || '').trim().toLowerCase();
+
+        return (!nameSearch || (hero.name || '').toLowerCase().includes(nameSearch))
+            && (!roleSearch || $scope.getRoleNames(hero).toLowerCase().includes(roleSearch))
+            && (!descriptionSearch || (hero.description || '').toLowerCase().includes(descriptionSearch));
+    };
+
     $scope.sortHeroesBy = function (field) {
         if ($scope.heroSortField === field) {
             $scope.heroSortReverse = !$scope.heroSortReverse;
@@ -219,6 +229,9 @@ app.controller("heroCtrl", function ($scope, $http) {
     $scope.roleIdsModel = {};
     $scope.descriptionModel = "";
     $scope.imageFileModel = null;
+    $scope.nameSearchModel = "";
+    $scope.roleSearchModel = "";
+    $scope.descriptionSearchModel = "";
     $scope.heroSortField = "name";
     $scope.heroSortReverse = false;
 
