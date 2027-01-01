@@ -1,1 +1,27 @@
-Roles
+<table style="margin-top: 5px;">
+    <thead>
+        <tr style="background-color: #2196f3;">
+            <th>Logo</th>
+            <th>Role</th>
+            <th>Primary Function</th>
+            <th>Key Attributes</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr ng-repeat="r in rolesData">
+            <td>
+                <img ng-src="{{ r.logoUrl || 'favicon.ico' }}" alt="Avatar" style="height:75px;"
+                    onerror="this.onerror=null;this.src='favicon.ico';" />
+            </td>
+            <td>{{ r.heroRole }}</td>
+            <td>{{ r.primaryFunction }}</td>
+            <td>{{ r.keyAttributes }}</td>
+            <td>
+                <button class="w3-btn w3-blue">Update</button>
+                &nbsp;
+                <button class="w3-btn w3-blue">Delete</button>
+            </td>
+        </tr>
+    </tbody>
+</table>
