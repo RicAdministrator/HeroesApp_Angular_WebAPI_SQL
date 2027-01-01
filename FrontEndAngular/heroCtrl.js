@@ -154,6 +154,27 @@ app.controller("heroCtrl", function ($scope, $http) {
         }
     }
 
+    $scope.deleteClicked = function (id) {
+        $scope.resetSearchMessages();
+
+        if (confirm("Are you sure you want to delete this hero?")) {
+            $http.delete("https://localhost:7175/api/Hero/" + id)
+                .then(function (response) {
+                    $scope.successMsg = "Hero deleted successfully!";
+                    // Refresh heroes data
+                    return $http.get("https://localhost:7175/api/Hero");
+                })
+                .then(function (response) {
+                    $scope.heroesData = response.data;
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                })
+                .catch(function (error) {
+                    console.error("Failed to delete hero:", error);
+                    alert("Error deleting hero.");
+                });
+        }
+    }
+
     $scope.highlightNavigation = function () {
         const navHeroes = document.getElementById("navHeroes");
         if (navHeroes) navHeroes.classList.add("w3-blue");
