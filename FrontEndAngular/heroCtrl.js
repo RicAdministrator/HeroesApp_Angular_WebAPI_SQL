@@ -1,5 +1,6 @@
 app.controller("heroCtrl", function ($scope, $http) {
     $scope.addClicked = function () {
+        $scope.resetSearchMessages();
         $scope.activeSection = 'upsert';
     }
 
@@ -48,8 +49,23 @@ app.controller("heroCtrl", function ($scope, $http) {
         });
     };
 
+    $scope.resetSearchMessages = function () {
+        $scope.successMsg = "";
+    }
+
     $scope.updateClicked = function (id, name, description, roles) {
+        $scope.resetSearchMessages();
+
         $scope.heroId = id;
+        $scope.nameModel = name;
+        $scope.imageFileModel = null;
+        $scope.descriptionModel = description;
+        $scope.roleIdsModel = {};
+        if (Array.isArray(roles)) {
+            roles.forEach(function (role) {
+                $scope.roleIdsModel[role.id] = role.id;
+            });
+        }
 
         $scope.activeSection = 'upsert';
     }
@@ -72,7 +88,7 @@ app.controller("heroCtrl", function ($scope, $http) {
                 $scope.saveErrors.push("Hero with this name already exists.");
             }
         }
-        
+
         const selectedRoleIds = [];
         angular.forEach($scope.roleIdsModel, function (value, key) {
             if (value) selectedRoleIds.push(parseInt(key));
@@ -81,7 +97,7 @@ app.controller("heroCtrl", function ($scope, $http) {
         if (selectedRoleIds.length === 0) {
             $scope.saveErrors.push("At least one role must be selected.");
         }
-        
+
         if ($scope.saveErrors.length > 0) {
             return; // If there are errors, do not proceed with saving
         }
@@ -102,7 +118,22 @@ app.controller("heroCtrl", function ($scope, $http) {
         };
 
         if ($scope.heroId) {
-
+            // Update existing hero
+            $http.put("https://localhost:7175/api/Hero/" + $scope.heroId, heroData, requestConfig)
+                .then(function (response) {
+                    $scope.successMsg = "Hero updated successfully!";
+                    $scope.resetUpsertForm();
+                    $scope.activeSection = 'search';
+                    // Refresh heroes data
+                    return $http.get("https://localhost:7175/api/Hero");
+                })
+                .then(function (response) {
+                    $scope.heroesData = response.data;
+                })
+                .catch(function (error) {
+                    console.error("Failed to update hero:", error);
+                    alert("Error updating hero.");
+                });
         } else {
             // Add new hero
             $http.post("https://localhost:7175/api/Hero", heroData, requestConfig)

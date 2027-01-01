@@ -64,8 +64,8 @@
                     Roles
                     <br />
                     <div ng-repeat="r in rolesData" style="float:left;">
-                        <input type="checkbox" id="chkRole{{r.id}}" class="w3-check" style="margin-right:5px;"
-                            ng-model="roleIdsModel[r.id]" />
+                        <input type="checkbox" id="chkRole{{r.id}}" class="w3-check" ng-model="roleIdsModel[r.id]"
+                            ng-true-value="{{r.id}}" ng-false-value="undefined" style="margin-right:5px;" />
                         <label for="chkRole{{r.id}}" style="margin-right:35px;">{{ r.heroRole }}</label>
                     </div>
                 </div>
