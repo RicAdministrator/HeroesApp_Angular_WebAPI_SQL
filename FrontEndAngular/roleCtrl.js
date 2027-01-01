@@ -9,7 +9,14 @@ app.controller("roleCtrl", function ($scope, $http) {
             });
     }
 
+    $scope.imageFileSelected = function (file) {
+        $scope.$apply(function () {
+            $scope.imageFileModel = file || null;
+        });
+    };
+
     $scope.addClicked = function () {
+        $scope.resetSearchMessages();
         $scope.activeSection = 'upsert';
     }
 
@@ -19,6 +26,8 @@ app.controller("roleCtrl", function ($scope, $http) {
     }
 
     $scope.updateClicked = function (id, heroRole, primaryFunction, keyAttributes) {
+        $scope.resetSearchMessages();
+
         $scope.roleId = id;
         $scope.heroRoleModel = heroRole;
         $scope.imageFileModel = null;
@@ -37,6 +46,61 @@ app.controller("roleCtrl", function ($scope, $http) {
         $scope.imageFileModel = null;
         var imageFileInput = document.getElementById("txtImageFile");
         if (imageFileInput) imageFileInput.value = "";
+
+        $scope.saveErrors = "";
+    }
+
+    $scope.saveClicked = function () {
+        if ($scope.heroRoleModel === "") {
+            $scope.saveErrors = "Role is required.";
+            return;
+        }
+
+        $scope.getRolesData();
+        const duplicateRole = $scope.rolesData.filter(role => role.heroRole.toLowerCase() === $scope.heroRoleModel.trim().toLowerCase() && role.id !== $scope.roleId);
+        if (duplicateRole.length > 0) {
+            $scope.saveErrors = "Role already exists.";
+            return;
+        }
+
+        const roleData = new FormData();
+        roleData.append("heroRole", $scope.heroRoleModel.trim());
+        roleData.append("primaryFunction", $scope.primaryFunctionModel.trim());
+        roleData.append("keyAttributes", $scope.keyAttributesModel.trim());
+        if ($scope.imageFileModel) {
+            roleData.append("imageFile", $scope.imageFileModel);
+        }
+
+        const requestConfig = {
+            transformRequest: angular.identity,
+            headers: { "Content-Type": undefined }
+        };
+
+        if ($scope.roleId) {
+            // Update existing role
+
+        } else {
+            // Add new role
+            $http.post("https://localhost:7175/api/Role", roleData, requestConfig)
+                .then(function (response) {
+                    $scope.successMsg = "Role added successfully!";
+                    $scope.resetUpsertForm();
+                    $scope.activeSection = 'search';
+                    // Refresh roles data
+                    return $http.get("https://localhost:7175/api/Role");
+                })
+                .then(function (response) {
+                    $scope.rolesData = response.data;
+                })
+                .catch(function (error) {
+                    console.error("Failed to add role:", error);
+                    alert("Error adding role.");
+                });
+        }
+    }
+
+    $scope.resetSearchMessages = function () {
+        $scope.successMsg = "";
     }
 
     $scope.highlightNavigation = function () {
@@ -66,4 +130,7 @@ app.controller("roleCtrl", function ($scope, $http) {
     $scope.keyAttributesModel = "";
 
     $scope.roleId = null;
+
+    $scope.saveErrors = "";
+    $scope.successMsg = "";
 });
