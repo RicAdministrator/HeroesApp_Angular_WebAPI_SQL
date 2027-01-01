@@ -49,6 +49,23 @@ app.controller("heroCtrl", function ($scope, $http) {
         });
     };
 
+    $scope.sortHeroesBy = function (field) {
+        if ($scope.heroSortField === field) {
+            $scope.heroSortReverse = !$scope.heroSortReverse;
+        } else {
+            $scope.heroSortField = field;
+            $scope.heroSortReverse = false;
+        }
+    };
+
+    $scope.heroSortValue = function (hero) {
+        if ($scope.heroSortField === 'roles') {
+            return $scope.getRoleNames(hero).toLowerCase();
+        }
+
+        return (hero[$scope.heroSortField] || '').toLowerCase();
+    };
+
     $scope.resetSearchMessages = function () {
         $scope.successMsg = "";
     }
@@ -202,6 +219,8 @@ app.controller("heroCtrl", function ($scope, $http) {
     $scope.roleIdsModel = {};
     $scope.descriptionModel = "";
     $scope.imageFileModel = null;
+    $scope.heroSortField = "name";
+    $scope.heroSortReverse = false;
 
     $scope.heroId = null;
 
