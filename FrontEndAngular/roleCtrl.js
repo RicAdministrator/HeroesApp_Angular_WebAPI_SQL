@@ -9,6 +9,36 @@ app.controller("roleCtrl", function ($scope, $http) {
             });
     }
 
+    $scope.addClicked = function () {
+        $scope.activeSection = 'upsert';
+    }
+
+    $scope.cancelClicked = function () {
+        $scope.resetUpsertForm();
+        $scope.activeSection = 'search';
+    }
+
+    $scope.updateClicked = function (id, heroRole, primaryFunction, keyAttributes) {
+        $scope.roleId = id;
+        $scope.heroRoleModel = heroRole;
+        $scope.imageFileModel = null;
+        $scope.primaryFunctionModel = primaryFunction;
+        $scope.keyAttributesModel = keyAttributes;
+
+        $scope.activeSection = 'upsert';
+    }
+
+    $scope.resetUpsertForm = function () {
+        $scope.roleId = null;
+
+        $scope.heroRoleModel = "";
+        $scope.primaryFunctionModel = "";
+        $scope.keyAttributesModel = "";
+        $scope.imageFileModel = null;
+        var imageFileInput = document.getElementById("txtImageFile");
+        if (imageFileInput) imageFileInput.value = "";
+    }
+
     $scope.highlightNavigation = function () {
         const navHeroes = document.getElementById("navHeroes");
         if (navHeroes) navHeroes.classList.remove("w3-blue");
@@ -27,4 +57,13 @@ app.controller("roleCtrl", function ($scope, $http) {
     $scope.getRolesData();
 
     $scope.highlightNavigation();
+
+    $scope.activeSection = "search";
+
+    $scope.heroRoleModel = "";
+    $scope.imageFileModel = null;
+    $scope.primaryFunctionModel = "";
+    $scope.keyAttributesModel = "";
+
+    $scope.roleId = null;
 });
